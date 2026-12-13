@@ -1,0 +1,5 @@
+Não manter senhas padrões de fácil acesso, toda e qualquer aplicação sempre utilizar MFA.
+
+Em Serviços SMB, sempre utilizar o Princípio do Privilégio Mínimo, rotação de senhas.
+
+Tomar cuidado com a injeção de codigos(SQL INJECTION), em um ambiente mal desenvolvido.
