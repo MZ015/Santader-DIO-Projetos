@@ -1,0 +1,13 @@
+☤ Hermes
+Encontrei e corrigi uma injeção SQL em agent/app.py:8.
+
+A consulta original montava SQL concatenando usuario e senha. Um atacante que consiga enviar dados ao login poderia alterar a lógica da consulta e tentar contornar a
+autenticação. O impacto é alto e pode ser crítico se a função estiver exposta publicamente ou proteger acesso privilegiado. A técnica MITRE ATT&CK relacionada é T1190 —
+Exploit Public-Facing Application; a falha é CWE-89 — SQL Injection.
+
+A correção usa parâmetros (?) em vez de inserir os valores diretamente no SQL, fecha a conexão mesmo em caso de erro e não revela detalhes internos do banco na resposta.
+
+Verifiquei a compilação e testei login válido, senha inválida e uma entrada com formato de SQL: os testes passaram, sem contornar a autenticação.
+
+Observação: o código ainda compara a senha diretamente com a coluna password. Se ela estiver armazenada em texto puro, migre para hashes de senha com Argon2id ou bcrypt; não
+há neste arquivo contexto suficiente sobre o cadastro de usuários para implementar essa migração com segurança.
